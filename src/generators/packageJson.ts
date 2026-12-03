@@ -140,6 +140,73 @@ coverage
 `,
   );
 
+  // .editorconfig
+  await fs.writeFile(
+    path.join(cwd, '.editorconfig'),
+    `root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 2
+
+[*.{py,swift,go}]
+indent_size = 4
+
+[Makefile]
+indent_style = tab
+
+[*.md]
+trim_trailing_whitespace = false
+`,
+  );
+
+  // renovate.json
+  await fs.writeFile(
+    path.join(cwd, 'renovate.json'),
+    JSON.stringify(
+      {
+        $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+        extends: ['config:recommended'],
+        schedule: ['before 6am on Monday'],
+        automerge: false,
+        vulnerabilityAlerts: { enabled: true },
+      },
+      null,
+      2,
+    ),
+  );
+
+  // .dependency-cruiser.cjs
+  await fs.writeFile(
+    path.join(cwd, '.dependency-cruiser.cjs'),
+    `/** @type {import('dependency-cruiser').IConfiguration} */
+module.exports = {
+  forbidden: [
+    {
+      name: 'no-circular',
+      severity: 'error',
+      from: {},
+      to: { circular: true },
+    },
+    {
+      name: 'domain-no-ui-or-adapters',
+      severity: 'error',
+      from: { path: '^(packages/core|src/domain)/' },
+      to: { path: '^(apps/|src/(ui|web|bot|cli|adapters)/)' },
+    },
+  ],
+  options: {
+    doNotFollow: { path: ['node_modules', 'dist', '.next', 'coverage'] },
+    tsPreCompilationDeps: true,
+  },
+};
+`,
+  );
+
   // .dockerignore
   await fs.writeFile(
     path.join(cwd, '.dockerignore'),

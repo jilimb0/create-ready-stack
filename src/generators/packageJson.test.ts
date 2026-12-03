@@ -129,4 +129,11 @@ describe('generatePackageJson', () => {
     expect(turbo.tasks.build).toBeDefined();
     expect(turbo.tasks.build.dependsOn).toContain('^build');
   });
+
+  it('creates .editorconfig, renovate.json, and .dependency-cruiser.cjs', async () => {
+    await generatePackageJson(tmpDir, defaultAnswers);
+    expect(await fs.pathExists(path.join(tmpDir, '.editorconfig'))).toBe(true);
+    expect(await fs.pathExists(path.join(tmpDir, 'renovate.json'))).toBe(true);
+    expect(await fs.pathExists(path.join(tmpDir, '.dependency-cruiser.cjs'))).toBe(true);
+  });
 });

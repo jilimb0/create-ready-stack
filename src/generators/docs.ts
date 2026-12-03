@@ -525,5 +525,17 @@ Adopted ${answers.backendFramework} + ${answers.orm} + ${answers.frontend} with 
 `;
   await fs.writeFile(path.join(adrDir, '0001-initial-stack-and-privacy-baseline.md'), adr0001);
 
+  const securityMd = `# Security Policy
+
+## Reporting a Vulnerability
+
+**Please do not report security vulnerabilities through public GitHub/GitLab issues.**
+
+Report security issues privately via GitHub Security Advisories or confidential contact with the maintainer.
+- **Acknowledgment SLA:** Within 72 hours.
+- **Baseline:** No committed secrets, strict perimeter validation, parameterized queries, and dependency monitoring via \`renovate.json\`.
+`;
+  await fs.writeFile(path.join(cwd, 'SECURITY.md'), securityMd);
+
   console.log('   → docs/ and .ai/ created');
 }

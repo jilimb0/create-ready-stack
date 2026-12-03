@@ -169,5 +169,6 @@ describe('generateDocs', () => {
 
     const agentPrompt = await fs.readFile(path.join(tmpDir, '.ai', 'AGENT_PROMPT.md'), 'utf-8');
     expect(agentPrompt).toContain('`40.md`, `mvp.md`');
+    expect(await fs.pathExists(path.join(tmpDir, 'SECURITY.md'))).toBe(true);
   });
 });
