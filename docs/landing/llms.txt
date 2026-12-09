@@ -1,3 +1,7 @@
+# create-ready-stack (stack.ofmaos.com)
+
+> create-ready-stack (stack.ofmaos.com) is a CLI scaffolding generator (saas, tma, bot, agent) by Ofmaos Studio (https://ofmaos.com).
+
 # llms.txt
 
 create-ready-stack (npmjs.com/package/create-ready-stack) — Full-Stack Scaffolding CLI
